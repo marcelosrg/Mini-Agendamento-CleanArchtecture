@@ -7,8 +7,7 @@ import java.util.UUID;
 public interface AgendamentoGateway {
     Agendamento criarAgendamento(Agendamento agendamento);
     Agendamento atualizarAgendamento(Agendamento agendamento);
-    Agendamento atualizarAgendamento(UUID id);
+    Agendamento buscarAgendamentoPorId(UUID id);
     Agendamento cancelarAgendamento(UUID id);
-    Agendamento concluirAgendamento(Agendamento agendamento);
-
+    Agendamento concluirAgendamento(UUID id);
 }
