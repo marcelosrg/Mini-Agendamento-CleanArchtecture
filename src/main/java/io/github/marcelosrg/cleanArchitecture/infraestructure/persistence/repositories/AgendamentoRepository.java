@@ -24,5 +24,5 @@ public interface AgendamentoRepository extends JpaRepository<AgendamentoEntity, 
     boolean existsConflito(@Param("usuario") String usuario,
                            @Param("inicio") LocalDateTime inicio,
                            @Param("fim")LocalDateTime fim,
-                           @Param("ignoredId") Long ignoreId);
+                           @Param("ignoredId") UUID ignoreId);
 }

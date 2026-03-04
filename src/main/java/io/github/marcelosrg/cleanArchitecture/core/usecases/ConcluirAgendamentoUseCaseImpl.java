@@ -5,7 +5,7 @@ import io.github.marcelosrg.cleanArchitecture.core.gateway.AgendamentoGateway;
 
 import java.util.UUID;
 
-public class ConcluirAgendamentoUseCaseImpl implements CancelarAgendamentoUseCase {
+public class ConcluirAgendamentoUseCaseImpl implements ConcluirAgendamentoUseCase {
 
     private final AgendamentoGateway agendamentoGateway;
 
