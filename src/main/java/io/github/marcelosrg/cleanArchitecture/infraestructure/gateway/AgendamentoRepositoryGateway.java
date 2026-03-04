@@ -25,8 +25,6 @@ public class AgendamentoRepositoryGateway implements AgendamentoGateway {
     @Override
     public Agendamento criarAgendamento(Agendamento agendamento) {
 
-        validarIntervalo(agendamento.dataInicio(), agendamento.dataFim());
-        checarConflito(agendamento.usuario(), agendamento.dataInicio(), agendamento.dataFim(), agendamento.id());
 
         AgendamentoEntity agendamentoEntity = agendamentoRepository.save(entityMapper.toEntity(agendamento));
 
@@ -60,23 +58,11 @@ public class AgendamentoRepositoryGateway implements AgendamentoGateway {
         existente.setAtualizadoEm(LocalDateTime.now());
         return entityMapper.toDomain(existente);
     }
-
-
-    private void validarIntervalo(LocalDateTime dataInicio, LocalDateTime dataFim) {
-        if(dataInicio == null || dataFim == null || dataInicio.isBefore(dataFim)) {
-            throw new IllegalArgumentException("Intervalo inválido");
-
-        }
+    public boolean existeConflito(String usuario, LocalDateTime inicio, LocalDateTime fim, UUID ignoreId) {
+        return agendamentoRepository.existsConflito(usuario, inicio, fim, ignoreId);
     }
 
-    private void checarConflito(String usuario, LocalDateTime dataInicio, LocalDateTime dataFim, UUID ignoreId) {
 
-        boolean conflito = agendamentoRepository.existsConflito(usuario, dataInicio, dataFim, ignoreId);
-        if(conflito) {
-            throw new IllegalArgumentException("Conflito de agenda!");
-        }
-
-    }
 
 
 }
